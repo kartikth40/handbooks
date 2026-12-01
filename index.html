@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Handbooks</title>
+  <meta name="description" content="Personal engineering handbooks with progress tracking.">
+  <link rel="icon" type="image/svg+xml" href="hub/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="hub/hub.css">
+  <script>
+    // Same theme key as the handbooks, so the choice carries across.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('hb.theme'); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Handbooks home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="var(--accent)"/>
+        <path d="M9 8.5h5.5a1.5 1.5 0 0 1 1.5 1.5v14a2 2 0 0 0-2-2H9z" fill="#fff"/>
+        <path d="M23 8.5h-5.5A1.5 1.5 0 0 0 16 10v14a2 2 0 0 1 2-2h5z" fill="#fff" fill-opacity=".7"/>
+      </svg>
+      <span class="brand-text">Handbooks<span class="brand-sub">Study hub</span></span>
+    </a>
+    <nav class="top-actions">
+      <button id="theme-btn" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">&#9680;</button>
+    </nav>
+  </header>
+
+  <main id="app" class="main" aria-live="polite">
+    <div class="skeleton" aria-busy="true" aria-label="Loading">
+      <div class="sk sk-title"></div>
+      <div class="sk sk-line" style="width:45%"></div>
+      <div class="sk-stats"><div class="sk sk-stat"></div><div class="sk sk-stat"></div><div class="sk sk-stat"></div><div class="sk sk-stat"></div></div>
+      <div class="sk-grid"><div class="sk sk-card"></div><div class="sk sk-card"></div></div>
+      <div class="sk sk-h2"></div>
+      <div class="sk sk-line"></div><div class="sk sk-line" style="width:80%"></div><div class="sk sk-line" style="width:65%"></div>
+    </div>
+  </main>
+
+  <footer class="footer muted">Progress is stored in this browser only. Use each handbook's dashboard to export or import it.</footer>
+
+  <script src="handbooks.js"></script>
+  <script src="hub/hub.js"></script>
+</body>
+</html>
